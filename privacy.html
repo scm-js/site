@@ -50,15 +50,16 @@
     <main class="legal">
       <section class="page-head">
         <h1 class="page-title">Privacy</h1>
-        <p class="updated">Last updated: 3 November 2026</p>
+        <p class="updated">Last updated: 2 December 2026</p>
         <p class="lede">
           The short version: the editor never sends us your maps or anything
           written in them. Apart from counting visits and which of its features are used, it sends
           nothing at all unless you press something that says it will. We keep
           what an account needs and what a bill needs. We do not keep the
           contents of your maps or what you typed. The only things counted are
-          visits to our websites, which parts of the editor are used, and
-          downloads of the game graphics. The counting uses no cookies
+          visits to our websites, which parts of the editor are used, downloads
+          of the editor and of the game graphics, and when the desktop app
+          starts. The counting uses no cookies
           (section 1), and you can turn the counting off. There is no advertising and
           nothing that follows you between sites.
         </p>
@@ -105,10 +106,31 @@
           That lets us count how many different people came
           on one day, but not recognise you the next day, and once the day's
           value is gone nobody can work out whose code it was. The script sets
-          no cookies and learns nothing about your maps. The desktop app,
-          copies of the editor hosted by other people, and automated browsers
-          send none of it.
+          no cookies and learns nothing about your maps. Copies of the editor
+          hosted by other people and automated browsers send none of it.
         </p>
+        <p>
+          The desktop app sends one thing, each time it starts: that it
+          started, with its version, your language and screen width, a random
+          number for this start, and whether this is its first start today,
+          this week, this month or ever, with the week of its first start. It
+          keeps those dates in its own storage, as a browser does (section 2).
+          Our server treats it like a page view: the same daily code from your
+          IP address and the app's User-Agent, the system it runs on, and the
+          country and region from Cloudflare. That is how we know how many
+          people use the app, not only how many downloaded it. The app counts
+          nothing else: not which features you use, and nothing about your maps
+          or files. <strong>Preferences ▸ General ▸ Count this app as in
+          use</strong> turns it off.
+        </p>
+        <p>
+          The download links on this site and in the documentation go through
+          scmjs.dev/download/ on their way to the file on GitHub. Each download
+          is counted with the file's name, whether it is the release or the
+          nightly, and the page the link was on (one of ours by its address,
+          anyone else's by its site name only), with the same daily code, so we
+          can count how many people downloaded rather than how many requests
+          there were. A download straight from GitHub is not counted by us.
         <p>
           The editor at scmjs.dev also counts which of its features are used,
           with the version of the editor. When you use one, it sends the
@@ -153,7 +175,9 @@
           To stop all of this counting in your browser, untick
           <strong>Preferences ▸ General ▸ Count which parts of the editor are
           used</strong> in the editor, or use the button below. Either one
-          stops the visit count too, for scmjs.dev and the editor. It is kept
+          stops the visit count too, for scmjs.dev and the editor, and the
+          download links on this site then carry <code>?nocount</code>, which
+          tells our server not to count that download. It is kept
           as an entry, <code>scmjs.counting</code>, in your browser, so
           clearing your browser storage turns counting back on.
         </p>
