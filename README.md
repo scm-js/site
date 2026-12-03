@@ -45,10 +45,16 @@ can issue the certificate.
 
 ## Download links
 
-Every link on the page is fixed. The stable downloads use GitHub's
+Every link on the page is fixed. The links are `https://scmjs.dev/download/<name>` and
+`https://scmjs.dev/download/nightly/<name>`, which the front-door worker
+(`cloudflare-link-previews`) counts and sends on to GitHub. The stable ones go to GitHub's
 `/releases/latest/download/<name>` redirect, which goes to the newest release that is not
 a prerelease. The buttons never need updating and never land on a nightly. The nightly
-links name the `nightly` tag, a single prerelease whose files are replaced each night.
+links go to the `nightly` tag, a single prerelease whose files are replaced each night.
+
+The worker cannot read the visitor's `scmjs.counting` entry, so where it is `off` the page's
+script adds `?nocount` to every download link (`markUncounted`), and the worker passes that
+download on without counting it.
 
 The redirect only works with fixed file names. That is why the editor's
 `electron-builder.yml` keeps the version out of the asset names. **The file names on this

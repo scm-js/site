@@ -277,13 +277,13 @@
               <th scope="row">Windows <span class="dim">설치 프로그램</span></th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-windows-x64-setup.exe"
+                  href="https://scmjs.dev/download/scmJS-windows-x64-setup.exe"
                   >scmJS-windows-x64-setup.exe</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-windows-x64-setup.exe"
+                  href="https://scmjs.dev/download/nightly/scmJS-windows-x64-setup.exe"
                   >나이틀리 .exe</a
                 >
               </td>
@@ -294,13 +294,13 @@
               </th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-windows-x64.zip"
+                  href="https://scmjs.dev/download/scmJS-windows-x64.zip"
                   >scmJS-windows-x64.zip</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-windows-x64.zip"
+                  href="https://scmjs.dev/download/nightly/scmJS-windows-x64.zip"
                   >나이틀리 .zip</a
                 >
               </td>
@@ -309,13 +309,13 @@
               <th scope="row">macOS <span class="dim">Apple 실리콘</span></th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-macos-arm64.dmg"
+                  href="https://scmjs.dev/download/scmJS-macos-arm64.dmg"
                   >scmJS-macos-arm64.dmg</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-macos-arm64.dmg"
+                  href="https://scmjs.dev/download/nightly/scmJS-macos-arm64.dmg"
                   >나이틀리 .dmg</a
                 >
               </td>
@@ -324,13 +324,13 @@
               <th scope="row">macOS <span class="dim">Intel</span></th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-macos-x64.dmg"
+                  href="https://scmjs.dev/download/scmJS-macos-x64.dmg"
                   >scmJS-macos-x64.dmg</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-macos-x64.dmg"
+                  href="https://scmjs.dev/download/nightly/scmJS-macos-x64.dmg"
                   >나이틀리 .dmg</a
                 >
               </td>
@@ -339,13 +339,13 @@
               <th scope="row">Linux <span class="dim">AppImage</span></th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-linux-x86_64.AppImage"
+                  href="https://scmjs.dev/download/scmJS-linux-x86_64.AppImage"
                   >scmJS-linux-x86_64.AppImage</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-linux-x86_64.AppImage"
+                  href="https://scmjs.dev/download/nightly/scmJS-linux-x86_64.AppImage"
                   >나이틀리 .AppImage</a
                 >
               </td>
@@ -354,13 +354,13 @@
               <th scope="row">Linux <span class="dim">Debian, Ubuntu</span></th>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-linux-amd64.deb"
+                  href="https://scmjs.dev/download/scmJS-linux-amd64.deb"
                   >scmJS-linux-amd64.deb</a
                 >
               </td>
               <td>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-linux-amd64.deb"
+                  href="https://scmjs.dev/download/nightly/scmJS-linux-amd64.deb"
                   >나이틀리 .deb</a
                 >
               </td>
@@ -407,12 +407,12 @@
             <div class="card-aside">
               <p>
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/latest/download/scmJS-web.zip"
+                  href="https://scmjs.dev/download/scmJS-web.zip"
                   >scmJS-web.zip</a
                 >
                 ·
                 <a
-                  href="https://github.com/scm-js/scm-js/releases/download/nightly/scmJS-web.zip"
+                  href="https://scmjs.dev/download/nightly/scmJS-web.zip"
                   >나이틀리</a
                 >
               </p>
@@ -540,9 +540,22 @@
       // form. Everything below is allowed to fail; every link above is a plain href.
       (function () {
         var STABLE =
-          "https://github.com/scm-js/scm-js/releases/latest/download/";
+          "https://scmjs.dev/download/";
         var NIGHTLY =
-          "https://github.com/scm-js/scm-js/releases/download/nightly/";
+          "https://scmjs.dev/download/nightly/";
+
+        // The download links go through scmjs.dev/download/, which counts a download on its way
+        // to GitHub. It cannot see this browser's storage, so where counting is off (the privacy
+        // page's switch, or the editor's) the links say so with ?nocount.
+        function markUncounted() {
+          var off;
+          try { off = localStorage.getItem("scmjs.counting") === "off"; } catch (e) { return; }
+          if (!off) return;
+          var links = document.querySelectorAll('a[href^="https://scmjs.dev/download/"]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].href.indexOf("?") < 0) links[i].href += "?nocount";
+          }
+        }
 
         var PLATFORMS = {
           windows: {
@@ -588,6 +601,7 @@
           return null;
         }
 
+        markUncounted();
         var os = platform();
         var card = document.getElementById("pick");
         var spec = os && PLATFORMS[os];
@@ -621,6 +635,7 @@
             spec.alt.file +
             "</a></p>";
           card.hidden = false;
+          markUncounted();
         }
 
         if (spec) {
