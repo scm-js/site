@@ -25,7 +25,9 @@ There is no build step. What is committed is what is served.
 | `scripts/check-translations.mjs` | checks each Korean page against its English one |
 | `scripts/stamp.mjs` | puts a new `?v=` stamp on every stylesheet and script address in every page. Run it after changing any of them: browsers keep those files for hours and a page for minutes, so without a new address a changed page is drawn with the old stylesheet |
 | `robots.txt`, `sitemap.xml` | for search engines |
-| `CNAME`, `.nojekyll` | GitHub Pages settings: the custom domain, and no Jekyll pass |
+| `wrangler.jsonc`, `.assetsignore` | the Cloudflare Worker that serves the site: every file but those listed in `.assetsignore` |
+| `.github/workflows/deploy.yml` | deploys the site to Cloudflare on every push to `main` |
+| `CNAME`, `.nojekyll` | left from GitHub Pages, which served the site until 2026-12-05 |
 
 A new page goes in `sitemap.xml` and gets its own `<link rel="canonical">`.
 
@@ -37,11 +39,19 @@ signed-out visitor's page view asks the server nothing.
 
 ## Deploying
 
-Settings ▸ Pages ▸ Deploy from a branch, `main` at `/`. A push is a deploy.
+The site is a Cloudflare Worker with no script, only static files (`wrangler.jsonc`): a push
+to `main` deploys it (`.github/workflows/deploy.yml`, with the `CLOUDFLARE_API_TOKEN`
+secret), and `npx wrangler deploy` does the same by hand. Requests for static files are
+not counted against the Workers plan's daily requests.
 
-DNS for the apex is one CNAME to `scm-js.github.io`. The zone is on Cloudflare, which
-flattens the apex CNAME into A records. Keep the record DNS-only (grey cloud) so GitHub
-can issue the certificate.
+It answers `scmjs.dev/*`. The front-door worker (`cloudflare-link-previews`) has the more
+specific paths (`/editor`, `/play`, `/replay`, `/nightly`, `/_e`, `/download`) and reaches
+this one through a service binding for anything of the site's under them, such as the
+Replays page. The apex's DNS record is proxied (orange cloud), and Cloudflare issues its
+certificate. `www.scmjs.dev` is sent on to the apex by a Redirect Rule in the zone.
+
+A page answers at its name with or without `.html`, and Cloudflare sends `/plugins.html` on
+to `/plugins`, and a folder's name without its `/` on to the folder.
 
 ## Download links
 
