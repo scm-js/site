@@ -1,6 +1,6 @@
 # Deploys the site to Cloudflare (wrangler.jsonc) on every push to main.
-# Needs the repository secret CLOUDFLARE_API_TOKEN: a token with "Workers Scripts: Edit" on the account
-# and "Workers Routes: Edit" on the scmjs.dev zone.
+# Needs the repository secret CLOUDFLARE_API_TOKEN, a custom token with: Account › Workers Scripts: Edit and
+# Account › Account Settings: Read (on the account), Zone › Workers Routes: Edit and Zone › Zone: Read (on scmjs.dev).
 name: Deploy
 on:
   push:
