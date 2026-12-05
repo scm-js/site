@@ -1,0 +1,26 @@
+/**
+ * The site, scmjs.dev, as a Cloudflare Worker that is only static files (no script): every file of this
+ * repository but those in `.assetsignore`, served as it is. Requests for static files are not counted
+ * against the Workers plan's daily requests, so the site costs nothing there.
+ *
+ * It answers `scmjs.dev/*`. The editor's front door (scm-js/cloudflare-link-previews) has the more
+ * specific routes (`/editor*`, `/play*`, `/replay*`, `/nightly*`, `/_e*`, `/download`, `/download/*`), and
+ * a more specific route wins. That worker reaches this one through a service binding for the site's
+ * Replays page and any other page of the site under its paths.
+ *
+ * A page answers at its name with or without `.html` (`/library` and `/library.html`), and a folder's
+ * name without its `/` is sent on to it (`/ko` → `/ko/`), as on GitHub Pages.
+ *
+ * Deployed on a push to main by `.github/workflows/deploy.yml`, or by hand with `npx wrangler deploy`.
+ */
+{
+  "name": "scmjs-site",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "scmjs.dev/*", "zone_name": "scmjs.dev" }],
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
