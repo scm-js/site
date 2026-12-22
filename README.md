@@ -24,12 +24,14 @@ There is no build step. What is committed is what is served.
 | `lang.js` | remembers the language picked in the top bar, and offers the Korean page once to a browser that asks for Korean |
 | `scripts/check-translations.mjs` | checks each Korean page against its English one |
 | `scripts/stamp.mjs` | puts a new `?v=` stamp on every stylesheet and script address in every page. Run it after changing any of them: browsers keep those files for hours and a page for minutes, so without a new address a changed page is drawn with the old stylesheet |
-| `robots.txt`, `sitemap.xml` | for search engines |
+| `robots.txt`, `sitemap.xml` | for search engines. The sitemap also lists `/editor/` and `/play/`, which other repositories serve |
+| `llms.txt` | a short plain-text account of the site for AI assistants, with links into the docs (which have [their own](https://docs.scmjs.dev/llms.txt), listing every page) |
 | `wrangler.jsonc`, `.assetsignore` | the Cloudflare Worker that serves the site: every file but those listed in `.assetsignore` |
 | `.github/workflows/deploy.yml` | deploys the site to Cloudflare on every push to `main` |
 | `CNAME`, `.nojekyll` | left from GitHub Pages, which served the site until 2026-12-05 |
 
-A new page goes in `sitemap.xml` and gets its own `<link rel="canonical">`.
+A new page goes in `sitemap.xml` and gets its own `<link rel="canonical">`. Both use the address
+the page ends up at: no `.html`, since Cloudflare redirects `/plugins.html` to `/plugins`.
 
 The site and the editor at `scmjs.dev/editor/` share one origin. That is how `header.js`
 can read what the editor keeps in the browser: the game data stamps in the browser's

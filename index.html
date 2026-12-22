@@ -12,13 +12,13 @@
     <link rel="alternate" hreflang="en" href="https://scmjs.dev/" />
     <link rel="alternate" hreflang="ko" href="https://scmjs.dev/ko/" />
     <link rel="alternate" hreflang="x-default" href="https://scmjs.dev/" />
-    <script src="lang.js?v=202611160541" defer></script>
-    <script src="header.js?v=202611160541" defer></script>
-    <script src="open.js?v=202611160541" defer></script>
+    <script src="lang.js?v=202612222344" defer></script>
+    <script src="header.js?v=202612222344" defer></script>
+    <script src="open.js?v=202612222344" defer></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=202611160541" />
-    <link rel="stylesheet" href="header.css?v=202611160541" />
-    <script src="globe.js?v=202611160541" defer></script>
+    <link rel="stylesheet" href="styles.css?v=202612222344" />
+    <link rel="stylesheet" href="header.css?v=202612222344" />
+    <script src="globe.js?v=202612222344" defer></script>
     <meta property="og:site_name" content="scmJS" />
     <meta property="og:title" content="scmJS — a StarCraft: Brood War map editor" />
     <meta
@@ -49,7 +49,8 @@
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "sameAs": ["https://github.com/scm-js/scm-js"]
+        "softwareHelp": { "@type": "CreativeWork", "url": "https://docs.scmjs.dev/" },
+        "sameAs": ["https://github.com/scm-js/scm-js", "https://www.npmjs.com/package/@scm-js/cli"]
       }
     </script>
     <!-- Cloudflare Web Analytics: visits and referrers, no cookies. -->
@@ -208,7 +209,7 @@
           </div>
           <div>
             <h3>Command line</h3>
-            <p><code>npx scmjs</code> checks, diffs, tests and shares maps from a terminal or from CI.</p>
+            <p><code>npx @scm-js/cli</code> checks, diffs, tests and shares maps from a terminal or from CI.</p>
             <a href="https://docs.scmjs.dev/cli/">The command line guide</a>
           </div>
           <div>
@@ -523,6 +524,25 @@
           TrigEdit plugin, off at first) uses SCMDraft's TrigEdit syntax, so
           triggers copied out of SCMDraft paste straight in.
         </p>
+      </section>
+      <section id="questions">
+        <h2>Questions</h2>
+        <dl class="faq">
+          <dt>Is there a StarCraft map editor that runs in the browser?</dt>
+          <dd>Yes, this one. <a href="/editor/">Open the editor</a> and it runs in the tab, with nothing to install and no account.</dd>
+          <dt>Is there a StarCraft map editor for Mac or Linux?</dt>
+          <dd>Yes. scmJS runs in a browser on both, and the <a href="#download">desktop app</a> has builds for macOS (Apple silicon and Intel) and Linux as well as Windows.</dd>
+          <dt>Does it work with StarCraft: Remastered?</dt>
+          <dd>Yes. It opens and saves maps for Remastered and for 1.16.1, and it can draw them with Remastered's graphics if you have Remastered installed.</dd>
+          <dt>Do I need StarCraft to use it?</dt>
+          <dd>Not to edit maps: the editor can fetch the classic graphics from Blizzard's free download. To play a map you need your own copy of the game.</dd>
+          <dt>How is it different from SCMDraft 2?</dt>
+          <dd>SCMDraft 2 is a Windows program. scmJS also runs in the browser and on macOS and Linux, is open source, and lets several people edit one map at the same time. It opens the same map files and reads SCMDraft's text triggers, but SCMDraft's own plugins do not run in it. The guide has a page on <a href="https://docs.scmjs.dev/guide/coming-from-scmdraft-2/">coming from SCMDraft 2</a>.</dd>
+          <dt>Does it open protected maps?</dt>
+          <dd>Yes, it opens and saves them. The guide on <a href="https://docs.scmjs.dev/map-files/">opening and saving maps</a> says what to expect.</dd>
+          <dt>Does it edit StarCraft II maps?</dt>
+          <dd>No. It is for StarCraft and Brood War maps: <code>.scm</code>, <code>.scx</code> and <code>.chk</code> files.</dd>
+        </dl>
       </section>
     </main>
 
