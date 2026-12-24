@@ -1,0 +1,31 @@
+# scmJS
+
+> A free, open source (MIT) map editor for StarCraft and StarCraft: Brood War, including StarCraft: Remastered. It runs in the browser at https://scmjs.dev/editor/ and as a desktop app for Windows, macOS and Linux. It opens and saves .scm, .scx and .chk maps, including protected ones. The site also plays maps and analyses replays in the browser.
+
+- Editing needs no copy of StarCraft and no account. Playing a map needs the player's own copy of the game.
+- scmJS ships no Blizzard game data. The editor reads graphics from the user's StarCraft folder, or fetches Blizzard's free download.
+- It does not edit StarCraft II maps.
+- It is not affiliated with or endorsed by Blizzard Entertainment.
+
+## Use it
+
+- [Editor](https://scmjs.dev/editor/): the map editor, in the browser
+- [Play](https://scmjs.dev/play/): play a map alone, against bots, or with other people by a link
+- [Replays](https://scmjs.dev/replay/): build orders, fights and graphs from a .rep file, beside the game's picture
+- [Downloads](https://scmjs.dev/#download): the desktop app for Windows, macOS and Linux
+- [Plugins](https://scmjs.dev/plugins): the published editor plugins
+
+## Documentation
+
+- [Every documentation page, listed](https://docs.scmjs.dev/llms.txt)
+- [User guide](https://docs.scmjs.dev/guide/): terrain, units, triggers, settings, testing and saving
+- [Coming from SCMDraft 2](https://docs.scmjs.dev/guide/coming-from-scmdraft-2/): what carries over and what is different
+- [TrigScript](https://docs.scmjs.dev/trigscript/): StarCraft triggers written as TypeScript
+- [Command line](https://docs.scmjs.dev/cli/): `npx @scm-js/cli` reads, checks, compares and changes maps
+- [AI tools](https://docs.scmjs.dev/ai-tools/): the MCP server that lets Claude and other AI apps work on maps
+- [CHK format](https://docs.scmjs.dev/chk/): the map file format, section by section
+
+## Source
+
+- [scm-js/scm-js on GitHub](https://github.com/scm-js/scm-js)
+- [@scm-js/core on npm](https://www.npmjs.com/package/@scm-js/core): the editor's map code as a library

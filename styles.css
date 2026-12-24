@@ -310,6 +310,9 @@ h2 {
 h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--gold); }
 
 .lede { margin: 0 0 20px; color: var(--text-dim); font-size: 14.5px; }
+.faq { margin: 0; max-width: 80ch; }
+.faq dt { margin: 20px 0 4px; font-weight: 600; color: var(--gold); }
+.faq dd { margin: 0; }
 .note { margin: 16px 0 0; color: var(--text-faint); font-size: 13px; }
 .dim { color: var(--text-faint); font-weight: 400; }
 

@@ -2,13 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://scmjs.dev/</loc></url>
   <url><loc>https://scmjs.dev/ko/</loc></url>
+  <url><loc>https://scmjs.dev/editor/</loc></url>
+  <url><loc>https://scmjs.dev/play/</loc></url>
   <url><loc>https://scmjs.dev/replay/</loc></url>
   <url><loc>https://scmjs.dev/ko/replay/</loc></url>
   <url><loc>https://scmjs.dev/library</loc></url>
   <url><loc>https://scmjs.dev/ko/library</loc></url>
-  <url><loc>https://scmjs.dev/plugins.html</loc></url>
-  <url><loc>https://scmjs.dev/ko/plugins.html</loc></url>
+  <url><loc>https://scmjs.dev/plugins</loc></url>
+  <url><loc>https://scmjs.dev/ko/plugins</loc></url>
   <url><loc>https://scmjs.dev/stats/</loc></url>
   <url><loc>https://scmjs.dev/ko/stats/</loc></url>
-  <url><loc>https://scmjs.dev/privacy.html</loc></url>
+  <url><loc>https://scmjs.dev/privacy</loc></url>
 </urlset>
