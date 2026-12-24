@@ -26,6 +26,7 @@ There is no build step. What is committed is what is served.
 | `scripts/stamp.mjs` | puts a new `?v=` stamp on every stylesheet and script address in every page. Run it after changing any of them: browsers keep those files for hours and a page for minutes, so without a new address a changed page is drawn with the old stylesheet |
 | `robots.txt`, `sitemap.xml` | for search engines. The sitemap also lists `/editor/` and `/play/`, which other repositories serve |
 | `llms.txt` | a short plain-text account of the site for AI assistants, with links into the docs (which have [their own](https://docs.scmjs.dev/llms.txt), listing every page) |
+| `naver….html`, `_redirects` | proof of ownership for Naver Search Advisor, and the rule that serves it at its `.html` address instead of redirecting. Keep both |
 | `wrangler.jsonc`, `.assetsignore` | the Cloudflare Worker that serves the site: every file but those listed in `.assetsignore` |
 | `.github/workflows/deploy.yml` | deploys the site to Cloudflare on every push to `main` |
 | `CNAME`, `.nojekyll` | left from GitHub Pages, which served the site until 2026-12-05 |

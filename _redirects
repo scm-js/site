@@ -1,0 +1,3 @@
+# Naver Search Advisor checks this file at its .html address, which would otherwise be redirected
+# to the one without it. Keep both: Naver checks again from time to time.
+/naver57f13fde25e985e505ebd63934e0f094.html /naver57f13fde25e985e505ebd63934e0f094 200
